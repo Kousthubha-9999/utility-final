@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified Service Hub</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #393957;
+      background: linear-gradient(90deg,rgba(57, 57, 87, 1) 0%, rgba(82, 82, 179, 1) 36%, rgba(74, 125, 158, 1) 92%);
+      height: 100vh;
+    }
+
+    /* Navbar Glass Effect */
+    .navbar {
+      background: rgba(13 170 214 100);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 12px 20px;
+    }
+
+    .navbar-brand img {
+      height: 60px !important;  /* increased size */
+      width: auto !important;   /* maintain aspect ratio */
+      border-radius: 10px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #f1f8f6;
+      font-weight: 500;
+      margin: 0 8px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    /* Hover underline effect */
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 2px;
+      background: #66bb6a;
+      transition: width 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 60%;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #a5d6a7;
+    }
+
+    /* Get Started button */
+    .btn-getstarted {
+      background: linear-gradient(90deg, #1b5e20, #388e3c);
+      border: none;
+      border-radius: 25px;
+      padding: 8px 18px;
+      color: white !important;
+      font-weight: 600;
+      margin-left: 12px;
+      transition: 0.3s;
+      text-decoration: none !important;
+    }
+
+    .btn-getstarted:hover {
+      background: linear-gradient(90deg, #43a047, #2e7d32);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile menu background */
+    .navbar-collapse {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .hero {
+      background: url('https://i.pinimg.com/1200x/7a/b8/a5/7ab8a5c10dadba66b556f342494da670.jpg') no-repeat center center/cover;
+      color: white;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .feature-card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    .hero {
+      background: url('https://i.pinimg.com/1200x/7a/b8/a5/7ab8a5c10dadba66b556f342494da670.jpg') center/cover no-repeat;
+      color: white;
+      padding: 72px 0;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; text-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+    .hero p { color: rgba(255,255,255,0.92); margin-bottom: 18px; }
+
+    .search-row .form-control, .search-row .custom-select {
+      border-radius: 8px;
+      height: 46px;
+    }
+
+    /* Sections container */
+    .site-container{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+      background: transparent;
+    }
+
+    /* Category buttons */
+    .category-btn {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #fff;
+      transition: transform .18s, box-shadow .18s;
+      cursor: pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:600;
+    }
+    .category-btn:hover{ transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .category-btn.active { box-shadow: 0 12px 36px rgba(0,0,0,0.12); transform:none; border-color: rgba(102,187,106,0.4); }
+
+    /* Cards */
+    .service-card, .stay-card {
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.08);
+      transition: transform .18s;
+      background: #fff;
+    }
+    .service-card:hover, .stay-card:hover { transform: translateY(-6px); }
+    .service-card .card-body, .stay-card .card-body { padding: 16px; }
+    .service-img {
+      height: 40px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .provider-avatar {
+      height: 60px;
+      width: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-right: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .rating { color: #fbc02d; font-weight:700; }
+
+    /* small screen tweaks */
+    @media (max-width: 767px){
+      .navbar-brand img { height: 50px !important; }
+      .hero h1 { font-size: 1.4rem; }
+      .search-row .form-control { height: 42px; }
+    }
+    
+  /* container alignment (keep consistent with your page) */
+  .site-container { max-width:1180px; margin:0 auto; padding: 0 18px; }
+
+  /* carousel layout */
+  .pg-carousel-wrap {
+    position: relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 18px 0;
+    perspective: 1200px; /* 3D perspective */
+  }
+
+  .pg-carousel {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 28px;
+    transform-style: preserve-3d;
+    transition: transform 400ms ease;
+    width: 100%;
+    max-width: 980px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  .pg-card {
+    width: 220px;
+    height: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(4, 20, 10, 0.12);
+    transition: transform 450ms cubic-bezier(.2,.9,.3,1), filter 350ms, opacity 350ms;
+    transform-origin: center center;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
+    will-change: transform;
+    flex-shrink: 0;
+  }
+
+  .pg-card img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* arrow buttons */
+  .pg-arrow {
+    background: rgba(255,255,255,0.92);
+    border: none;
+    width:44px;
+    height:44px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    cursor:pointer;
+    margin: 0 8px;
+  }
+  .pg-arrow.left { margin-right: 12px; }
+  .pg-arrow.right { margin-left: 12px; }
+
+  /* visual states: active card & side cards */
+  .pg-card.active {
+    transform: translateZ(30px) scale(1.06) rotateY(0deg);
+    filter: none;
+    opacity: 1;
+    z-index: 40;
+  }
+
+  .pg-card.side {
+    filter: grayscale(10%) contrast(.98);
+    opacity: 0.95;
+    z-index: 30;
+  }
+
+  .pg-card.left {
+    /* left side tilt */
+    z-index: 20;
+  }
+  .pg-card.right {
+    z-index: 20;
+  }
+
+  /* smaller and more subtle on small screens */
+  @media (max-width: 768px) {
+    .pg-card { width: 160px; height: 220px; }
+    .pg-arrow { width:38px; height:38px; }
+    .pg-carousel { gap: 18px; }
+  }
+
+  /* Active details styling */
+  .pg-active-details { background: rgba(255,255,255,0.03); padding: 16px 8px; }
+  .pg-active-details h3 { margin-bottom: 6px; }
+  .rating { color: #f1c40f; font-weight:700; }
+  #pgBookBtn { min-width: 150px; }
+  .restaurant-img {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+  .restaurant-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+  }
+  .restaurant-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
+
+    /* small screen tweaks */
+    @media (max-width: 767px){
+      .navbar-brand img { height: 50px !important; }
+      .hero h1 { font-size: 1.4rem; }
+      .search-row .form-control { height: 42px; }
+    }
+    .events-section {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047);
+    color: white;
+    border-radius: 20px 20px 0 0;
+  }
+  .events-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffeb3b, #ff9800, #f44336);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    position: relative;
+  }
+  .event-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  .event-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  }
+  .event-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .event-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: 0.4s;
+  }
+  .event-card:hover .event-img img {
+    transform: scale(1.1);
+  }
+  .date-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff5722;
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .event-body {
+    padding: 15px;
+  }
+  .btn-outline-light {
+    border: 1px solid #fff;
+    color: #fff;
+    transition: 0.3s;
+  }
+  .btn-outline-light:hover {
+    background: #fff;
+    color: #2e7d32;
+  }
+    .footer {
+      background: #212529 !important;
+      color: white;
+      padding: 40px 0;
+    }
+    .footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <a class="navbar-brand" href="#">
+      <img src="./navbar logo.png" alt="Unified Service Hub Logo">
+    </a>
+    <button class="navbar-toggler text-white" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon">
+        <i class="fas fa-bars" style="color:white; font-size:1.4rem;"></i>
+      </span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicesSection">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pgsSection">PGs & Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="#restaurants">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item">
+          <a class="btn-getstarted" href="./login.html">Get Started</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+
+
+ 
+<!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Find trusted local services, events & budget stays</h1>
+      <p>Everything you need in one place — support local businesses, book easily.</p>
+
+      <div class="container site-container">
+        <div class="row align-items-center search-row">
+          <div class="col-12 col-md-6 mb-2 mb-md-0">
+            <input id="searchInput" type="text" class="form-control" placeholder="Search plumber, electrician, events, hotel…">
+          </div>
+
+          <div class="col-6 col-md-2 mb-2 mb-md-0">
+            <select id="citySelect" class="custom-select">
+              <option value="All">All cities</option>
+              <option>Vijayawada</option>
+              <option>Guntur</option>
+              <option>Visakhapatnam</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-2 mb-2 mb-md-0">
+            <select id="sortSelect" class="custom-select">
+              <option value="rating">Sort: Rating</option>
+              <option value="priceLow">Price (Low → High)</option>
+              <option value="priceHigh">Price (High → Low)</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-2 text-md-left">
+            <button id="searchBtn" class="btn btn-light btn-block"><i class="fas fa-search"></i> Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- RESULTS (Services + Stays) -->
+  <section id="servicesSection" class="site-container mt-4">
+    <h2 class="mb-3 text-align center">Services</h2>
+   
+  <section class="site-container mt-4">
+    <div class="row">
+      <div class="col-6 col-sm-3 mb-3">
+        <div class="category-btn text-center" data-cat="Electrician">⚡ Electrician</div>
+      </div>
+      <div class="col-6 col-sm-3 mb-3">
+        <div class="category-btn text-center" data-cat="Plumber">🔧 Plumber</div>
+      </div>
+      <div class="col-6 col-sm-3 mb-3">
+        <div class="category-btn text-center" data-cat="Carpenter">🔨 Carpenter</div>
+      </div>
+      <div class="col-6 col-sm-3 mb-3">
+        <div class="category-btn text-center" data-cat="Sanitation">🧼 Sanitation</div>
+      </div>
+    </div>
+  </section>
+    <div id="servicesGrid" class="row"></div>
+    
+    
+  </section>
+
+  <!-- Booking Modal (Bootstrap) -->
+  <div id="bookingModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Book <span id="bookingName">Service</span></h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Confirm booking for <strong id="bookingNameTwo"></strong>?</p>
+          <div class="form-group">
+            <label>Your name</label>
+            <input id="bookerName" type="text" class="form-control" placeholder="Enter name">
+          </div>
+          <div class="form-group">
+            <label>Contact</label>
+            <input id="bookerContact" type="tel" class="form-control" placeholder="Phone">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button onclick="confirmBooking()" class="btn btn-success">Confirm</button>
+          <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="pgsSection" class="site-container mt-5">
+  <h2 class="mb-4">PGs & Rentals</h2>
+
+  <div class="pg-carousel-wrap">
+    <button class="pg-arrow left" aria-label="Previous">&larr;</button>
+
+    <div class="pg-carousel" role="listbox" aria-label="PG carousel">
+      <!-- cards: change image src and data-* as needed -->
+      <div class="pg-card" role="option" tabindex="0"
+           data-name="GreenView Boys PG" data-location="Benz Circle"
+           data-rating="4.4" data-reviews="97" data-price="6500"
+           data-img="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80">
+        <img alt="GreenView Boys PG" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80">
+      </div>
+
+      <div class="pg-card" role="option" tabindex="0"
+           data-name="Sunrise Ladies Hostel" data-location="Labbipet"
+           data-rating="4.6" data-reviews="120" data-price="7200"
+           data-img="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80">
+        <img alt="Sunrise Ladies Hostel" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80">
+      </div>
+
+      <div class="pg-card" role="option" tabindex="0"
+           data-name="City Comfort PG" data-location="Governorpet"
+           data-rating="4.2" data-reviews="80" data-price="5800"
+           data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+        <img alt="City Comfort PG" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+      </div>
+
+      <div class="pg-card" role="option" tabindex="0"
+           data-name="Station Road PG" data-location="Old Town"
+           data-rating="4.3" data-reviews="45" data-price="6200"
+           data-img="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1200&q=80">
+        <img alt="Station Road PG" src="https://in.pinterest.com/pin/914862417042906/">
+      </div>
+
+      <div class="pg-card" role="option" tabindex="0"
+           data-name="Comfort Stay PG" data-location="MG Road"
+           data-rating="4.5" data-reviews="63" data-price="7000"
+           data-img="https://images.unsplash.com/photo-1549187774-b4b0ca2ce2e7?auto=format&fit=crop&w=1200&q=80">
+        <img alt="Comfort Stay PG" src="https://i.pinimg.com/1200x/18/85/ab/1885ab4d2c5388c9213dba0112471f2e.jpg">
+      </div>
+    </div>
+
+    <button class="pg-arrow right" aria-label="Next">&rarr;</button>
+  </div>
+
+  <!-- active card details -->
+  <div class="pg-active-details mt-4">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h3 id="pgName">GreenView Boys PG</h3>
+        <p id="pgLocation" class="text-muted">Benz Circle • Shared & Private Rooms</p>
+        <div class="d-flex align-items-center">
+          <div id="pgRating" class="rating"><i class="fas fa-star"></i> 4.4</div>
+          <div id="pgReviews" class="text-muted ml-3 small">(97 reviews)</div>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-right mt-3 mt-md-0">
+        <div class="h5 mb-1 text-success" id="pgPrice">₹6,500 / month</div>
+        <button class="btn btn-primary btn-lg" id="pgBookBtn">📅 Book Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Restaurants Section -->
+<section id="restaurants" class="site-container mt-5">
+  <h2 class="mb-4">Popular Restaurants</h2>
+  <div class="row">
+    <!-- Restaurant Card -->
+    <div class="col-md-4 mb-4">
+      <div class="restaurant-card card border-0 shadow-sm">
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80" class="restaurant-img card-img-top" alt="Restaurant">
+        <div class="card-body">
+          <h5 class="card-title">Spice Villa</h5>
+          <p class="text-muted small">South Indian, Chinese • Labbipet</p>
+          <p class="rating"><i class="fas fa-star"></i> 4.5 (245 reviews)</p>
+          <p class="font-weight-bold text-danger">₹250 / person</p>
+          <button class="btn btn-outline-primary btn-sm">View Menu</button>
+          <button class="btn btn-primary btn-sm" onclick="openBookingModal('Spice Villa')">Reserve</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="restaurant-card card border-0 shadow-sm">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80" class="restaurant-img card-img-top" alt="Restaurant">
+        <div class="card-body">
+          <h5 class="card-title">BBQ Nation</h5>
+          <p class="text-muted small">Buffet, Grill • MG Road</p>
+          <p class="rating"><i class="fas fa-star"></i> 4.7 (520 reviews)</p>
+          <p class="font-weight-bold text-danger">₹799 / buffet</p>
+          <button class="btn btn-outline-primary btn-sm">View Menu</button>
+          <button class="btn btn-primary btn-sm" onclick="openBookingModal('BBQ Nation')">Reserve</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="restaurant-card card border-0 shadow-sm">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1200&q=80" class="restaurant-img card-img-top" alt="Restaurant">
+        <div class="card-body">
+          <h5 class="card-title">Cafe Mocha</h5>
+          <p class="text-muted small">Cafe, Continental • Governorpet</p>
+          <p class="rating"><i class="fas fa-star"></i> 4.3 (180 reviews)</p>
+          <p class="font-weight-bold text-danger">₹150 / person</p>
+          <button class="btn btn-outline-primary btn-sm">View Menu</button>
+          <button class="btn btn-primary btn-sm" onclick="openBookingModal('Cafe Mocha')">Reserve</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Events Section -->
+<section id="events" class="events-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="events-title">🌟 Upcoming Events 🌟</h2>
+      <p class="text-light">Don’t miss out on the hottest happenings around you!</p>
+    </div>
+
+    <div class="row">
+      <!-- Event Card -->
+      <div class="col-md-4 mb-4">
+        <div class="event-card">
+          <div class="event-img">
+            <span class="date-badge">25 AUG</span>
+            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=800&q=80" alt="Music Fest">
+          </div>
+          <div class="event-body">
+            <h5>Summer Beats Music Fest</h5>
+            <p class="text-muted mb-1">📍 Vijayawada Stadium</p>
+            <p class="text-success font-weight-bold">₹499 / ticket</p>
+            <button class="btn btn-outline-light btn-sm mt-2">🎟 Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Card -->
+      <div class="col-md-4 mb-4">
+        <div class="event-card">
+          <div class="event-img">
+            <span class="date-badge">02 SEP</span>
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Tech Conference">
+          </div>
+          <div class="event-body">
+            <h5>Startup & Tech Conference</h5>
+            <p class="text-muted mb-1">📍 ITC Convention Center</p>
+            <p class="text-success font-weight-bold">Free Entry</p>
+            <button class="btn btn-outline-light btn-sm mt-2">🎟 Register</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Card -->
+      <div class="col-md-4 mb-4">
+        <div class="event-card">
+          <div class="event-img">
+            <span class="date-badge">15 SEP</span>
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="Food Carnival">
+          </div>
+          <div class="event-body">
+            <h5>Food & Fun Carnival</h5>
+            <p class="text-muted mb-1">📍 MG Road Grounds</p>
+            <p class="text-success font-weight-bold">₹99 / entry</p>
+            <button class="btn btn-outline-light btn-sm mt-2">🎟 Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Unified service hub</h5>
+        <p>Discover your neighborhood like never before.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Explore</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Stay Connected</h5>
+        <form>
+          <input type="email" class="form-control mb-2" placeholder="Enter your email">
+          <button class="btn btn-warning w-100">Subscribe</button>
+        </form>
+        <div class="mt-3">
+          <a href="#"><i class="fab fa-facebook fa-lg me-3"></i></a>
+          <a href="#"><i class="fab fa-twitter fa-lg me-3"></i></a>
+          <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <p class="mb-0">&copy; 2025 LocalNest. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+<!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap + jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* Sample data for services & stays (demo) */
+    const servicesList = [
+      { id:1, name:"sai electricians", category:"Electrician", location:"Benz Circle", rating:4.6, reviews:128, price:349, eta:"60–90 min", img:"https://images.unsplash.com/photo-1581092334543-112c3a52e1b1", phone:"9876543210" },
+      { id:2, name:"PowerFix Electricians", category:"Electrician", location:"MG Road", rating:4.7, reviews:92, price:399, eta:"45–70 min", img:"https://images.unsplash.com/photo-1542228262-9b6f6a9d4d15", phone:"9876500011" },
+      { id:3, name:"Ravi Plumbing Works", category:"Plumber", location:"Old Town", rating:4.5, reviews:64, price:299, eta:"30–60 min", img:"https://images.unsplash.com/photo-1581578731548-c64695cc6955", phone:"9876600022" },
+      { id:4, name:"City Pipe Experts", category:"Plumber", location:"Lawsons", rating:4.2, reviews:41, price:250, eta:"40–80 min", img:"https://images.unsplash.com/photo-1504754524776-8f4f37790ca0", phone:"9876700033" },
+      { id:5, name:"WoodCraft Carpentry", category:"Carpenter", location:"Sector 5", rating:4.6, reviews:53, price:499, eta:"2–4 hrs", img:"https://images.unsplash.com/photo-1507652955-f3dcef5a3be8", phone:"9876800044" },
+      { id:6, name:"CleanCity Sanitations", category:"Sanitation", location:"Green Park", rating:4.8, reviews:74, price:199, eta:"30–50 min", img:"https://images.unsplash.com/photo-1584267385494-9a22d1e5d4f7", phone:"9876900055" }
+    ];
+
+    const staysList = [
+      { id:101, name:"Hotel RiverView", location:"Near Prakasam Barrage", rating:4.3, reviews:210, price:1199, img:"https://images.unsplash.com/photo-1501117716987-c8e6e2f0b41f" },
+      { id:102, name:"Budget Stay Inn", location:"Benz Circle", rating:4.1, reviews:86, price:799, img:"https://images.unsplash.com/photo-1551892589-865f698694b2" }
+    ];
+
+    /* UI elements */
+    const servicesGrid = document.getElementById('servicesGrid');
+    const staysGrid = document.getElementById('staysGrid');
+    const searchInput = document.getElementById('searchInput');
+    const citySelect = document.getElementById('citySelect');
+    const sortSelect = document.getElementById('sortSelect');
+
+    /* Populate initial grids */
+    function renderServices(list){
+      servicesGrid.innerHTML = '';
+      if(list.length === 0){
+        servicesGrid.innerHTML = '<div class="col-12"><div class="p-4 bg-white rounded">No results found.</div></div>';
+        return;
+      }
+      list.forEach(s => {
+        const col = document.createElement('div'); col.className = 'col-12 col-md-6 mb-4';
+        col.innerHTML = `
+          <div class="service-card card">
+            <img class="service-img card-img-top" auto=format&fit=crop&w=1200&q=80" alt="${s.name}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 class="mb-1">${s.name}</h5>
+                  <div class="text-muted small">${s.category} • ${s.location}</div>
+                </div>
+                <button class="btn btn-link text-muted"><i class="far fa-heart"></i></button>
+              </div>
+              <div class="mt-2 d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="rating"><i class="fas fa-star"></i> ${s.rating} <span class="text-muted small">(${s.reviews} reviews)</span></div>
+                  <div class="small text-muted">${s.eta}</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-weight-bold">₹${s.price}+</div>
+                  <div class="small text-muted">est. price</div>
+                </div>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <a class="btn btn-outline-secondary btn-sm mr-2" href="tel:${s.phone}">📞 Call</a>
+                <button class="btn btn-primary btn-sm" onclick="openBookingModal('${s.name}')">📅 Book</button>
+                <button class="btn btn-link btn-sm text-muted" onclick="openProviderList('${s.category}')">View nearby</button>
+              </div>
+            </div>
+          </div>
+        `;
+        servicesGrid.appendChild(col);
+      });
+    }
+
+    function renderStays(list){
+      staysGrid.innerHTML = '';
+      list.forEach(s => {
+        const col = document.createElement('div'); col.className = 'col-12 col-md-6 mb-4';
+        col.innerHTML = `
+          <div class="stay-card card">
+            <img class="service-img card-img-top" src="${s.img}?auto=format&fit=crop&w=1200&q=80" alt="${s.name}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div><h5 class="mb-1">${s.name}</h5><div class="small text-muted">${s.location}</div></div>
+                <button class="btn btn-link text-muted"><i class="far fa-heart"></i></button>
+              </div>
+              <div class="mt-2">
+                <div class="rating"><i class="fas fa-star"></i> ${s.rating} <span class="text-muted small">(${s.reviews} reviews)</span></div>
+                <div class="mt-1 font-weight-bold text-primary">₹${s.price} / night</div>
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-outline-secondary mr-2" onclick="alert('View details (demo)')">Details</button>
+                <button class="btn btn-sm btn-primary" onclick="openBookingModal('${s.name}')">📅 Book</button>
+              </div>
+            </div>
+          </div>
+        `;
+        staysGrid.appendChild(col);
+      });
+    }
+
+    /* Initial render */
+    renderServices(servicesList);
+    renderStays(staysList);
+
+    /* Filter / sort logic */
+    function getFilteredServices(){
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const city = citySelect.value;
+      let list = servicesList.slice();
+
+      if(q){
+        list = list.filter(s => s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || s.location.toLowerCase().includes(q));
+      }
+      if(city && city !== 'All'){
+        list = list.filter(s => s.location.toLowerCase().includes(city.toLowerCase()));
+      }
+      const sortBy = sortSelect.value;
+      if(sortBy === 'rating'){
+        list.sort((a,b) => b.rating - a.rating);
+      } else if(sortBy === 'priceLow'){
+        list.sort((a,b) => a.price - b.price);
+      } else if(sortBy === 'priceHigh'){
+        list.sort((a,b) => b.price - a.price);
+      }
+      return list;
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', ()=> {
+      renderServices(getFilteredServices());
+      // scroll to results
+      document.getElementById('servicesSection').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // Also allow Enter in search input
+    searchInput.addEventListener('keydown', (e)=> {
+      if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('searchBtn').click(); }
+    });
+
+    // Category button clicks
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.category-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        // filter to that category and show
+        const filtered = getFilteredServices().filter(s => s.category.toLowerCase() === cat.toLowerCase());
+        // If none in current list, show all with that category
+        const final = filtered.length ? filtered : servicesList.filter(s => s.category.toLowerCase() === cat.toLowerCase());
+        renderServices(final);
+        document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // view nearby providers (simple demo)
+    function openProviderList(category){
+      const providers = servicesList.filter(s => s.category.toLowerCase() === category.toLowerCase());
+      // Build a quick list modal using booking modal for demo
+      let html = '<div class="list-group">';
+      providers.forEach(p => {
+        html += `<div class="list-group-item d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <img src="https://randomuser.me/api/portraits/men/${Math.floor(Math.random()*90)}.jpg" class="provider-avatar" />
+                      <div>
+                        <div class="font-weight-bold">${p.name}</div>
+                        <div class="small text-muted">${p.location} • <span class="rating"><i class="fas fa-star"></i> ${p.rating}</span></div>
+                      </div>
+                    </div>
+                    <div>
+                      <button class="btn btn-sm btn-outline-secondary" onclick="window.location='tel:${p.phone}'">📞</button>
+                      <button class="btn btn-sm btn-primary ml-2" onclick="openBookingModal('${p.name}')">📅 Book</button>
+                    </div>
+                 </div>`;
+      });
+      html += '</div>';
+
+      // Use a quick confirm modal (we'll reuse the booking modal for simplicity)
+      $('#bookingModal .modal-title').text(`Providers - ${category}`);
+      $('#bookingModal .modal-body').html(html);
+      $('#bookingModal .modal-footer').html(`<button class="btn btn-secondary" data-dismiss="modal">Close</button>`);
+      $('#bookingModal').modal('show');
+    }
+
+    /* Booking modal helpers */
+    function openBookingModal(name){
+      // restore normal modal body if it was replaced
+      $('#bookingModal .modal-title').text(`Book`);
+      $('#bookingName').innerText = name;
+      $('#bookingNameTwo').innerText = name;
+      $('#bookerName').val('');
+      $('#bookerContact').val('');
+      // restore modal body and footer (original content) in case used by provider list earlier
+      $('#bookingModal .modal-body').html(`
+        <p>Confirm booking for <strong id="bookingNameTwo">${name}</strong>?</p>
+        <div class="form-group">
+          <label>Your name</label>
+          <input id="bookerName" type="text" class="form-control" placeholder="Enter name">
+        </div>
+        <div class="form-group">
+          <label>Contact</label>
+          <input id="bookerContact" type="tel" class="form-control" placeholder="Phone">
+        </div>
+      `);
+      $('#bookingModal .modal-footer').html(`
+        <button onclick="confirmBooking()" class="btn btn-success">Confirm</button>
+        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+      `);
+      $('#bookingModal').modal('show');
+    }
+
+    function confirmBooking(){
+      const name = $('#bookerName').val() || 'Guest';
+      const contact = $('#bookerContact').val() || 'N/A';
+      alert(`Booking confirmed for ${name} — we will contact at ${contact} (Demo).`);
+      $('#bookingModal').modal('hide');
+
+      // Restore booking modal content to default for next open
+      $('#bookingModal .modal-body').html(`
+        <p>Confirm booking for <strong id="bookingNameTwo"></strong>?</p>
+        <div class="form-group">
+          <label>Your name</label>
+          <input id="bookerName" type="text" class="form-control" placeholder="Enter name">
+        </div>
+        <div class="form-group">
+          <label>Contact</label>
+          <input id="bookerContact" type="tel" class="form-control" placeholder="Phone">
+        </div>
+      `);
+      $('#bookingModal .modal-footer').html(`
+        <button onclick="confirmBooking()" class="btn btn-success">Confirm</button>
+        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+      `);
+    }
+
+    /* Job modal functions */
+    function openJobModal(){
+      $('#jobModal').modal('show');
+    }
+    function submitJob(){
+      const t = $('#jobTitle').val() || 'Untitled';
+      const d = $('#jobDetails').val() || '';
+      const city = $('#jobCity').val() || '';
+      const b = $('#jobBudget').val() || '';
+      alert(`Job posted: ${t} (${city}) — Budget: ₹${b} (Demo)`);
+      $('#jobModal').modal('hide');
+      $('#jobTitle').val(''); $('#jobDetails').val(''); $('#jobCity').val(''); $('#jobBudget').val('');
+    }
+
+    // Optional: open job modal with keyboard 'j'
+    document.addEventListener('keydown', (e)=> { if(e.key === 'j') openJobModal(); });
+
+    // initial behaviour: search when inputs change (optional)
+    sortSelect.addEventListener('change', ()=> renderServices(getFilteredServices()));
+    citySelect.addEventListener('change', ()=> renderServices(getFilteredServices()));
+
+  </script>
+  <script>
+  (function(){
+    const carousel = document.querySelector('.pg-carousel');
+    const cards = Array.from(document.querySelectorAll('.pg-card'));
+    const leftBtn = document.querySelector('.pg-arrow.left');
+    const rightBtn = document.querySelector('.pg-arrow.right');
+
+    // details nodes
+    const nameNode = document.getElementById('pgName');
+    const locationNode = document.getElementById('pgLocation');
+    const ratingNode = document.getElementById('pgRating');
+    const reviewsNode = document.getElementById('pgReviews');
+    const priceNode = document.getElementById('pgPrice');
+    const bookBtn = document.getElementById('pgBookBtn');
+
+    let activeIndex = Math.floor(cards.length / 2);
+
+    function updateCarousel() {
+      // for positioning we compute transforms based on index difference
+      const spacing = (window.innerWidth < 768) ? 130 : 170;
+
+      cards.forEach((card, i) => {
+        const offset = i - activeIndex;
+        const abs = Math.abs(offset);
+
+        // Compute transforms:
+        const translateX = offset * spacing;                 // horizontal spread
+        const translateZ = -abs * 70;                       // push back by distance
+        const rotateY  = offset * -14;                      // tilt angle
+        const scale = (i === activeIndex) ? 1.06 : Math.max(0.86, 1 - abs * 0.06);
+
+        card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+
+        card.classList.remove('active','side','left','right');
+        if (i === activeIndex) card.classList.add('active');
+        else if (i === activeIndex - 1) card.classList.add('side','left');
+        else if (i === activeIndex + 1) card.classList.add('side','right');
+        else card.style.opacity = Math.max(0.45, 1 - abs * 0.18);
+        // set aria-selected for accessibility
+        card.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
+      });
+
+      // update details area from active card's data- attributes
+      const active = cards[activeIndex];
+      if (active) {
+        nameNode.textContent = active.dataset.name || '';
+        locationNode.textContent = active.dataset.location || '';
+        ratingNode.innerHTML = `<i class="fas fa-star"></i> ${active.dataset.rating || ''}`;
+        reviewsNode.textContent = `(${active.dataset.reviews || 0} reviews)`;
+        priceNode.textContent = `₹${active.dataset.price || '—'} / month`;
+        bookBtn.onclick = () => openBookingModal(active.dataset.name || 'PG');
+      }
+    }
+
+    // click handlers
+    leftBtn.addEventListener('click', () => {
+      activeIndex = Math.max(0, activeIndex - 1);
+      updateCarousel();
+    });
+    rightBtn.addEventListener('click', () => {
+      activeIndex = Math.min(cards.length - 1, activeIndex + 1);
+      updateCarousel();
+    });
+
+    // clicking a card makes it active
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        activeIndex = idx;
+        updateCarousel();
+      });
+      // keyboard support
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeIndex = idx; updateCarousel(); }
+      });
+    });
+
+    // keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { leftBtn.click(); }
+      if (e.key === 'ArrowRight') { rightBtn.click(); }
+    });
+
+    // init
+    updateCarousel();
+
+    // responsive: recompute when resizing
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(updateCarousel, 120);
+    });
+
+    // optional: mouse wheel / trackpad to shift carousel
+    carousel.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      if (ev.deltaY > 0) rightBtn.click(); else leftBtn.click();
+    }, { passive: false });
+
+  })();
+</script>
+</body>
+</html>
